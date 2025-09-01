@@ -6,6 +6,8 @@ import {
   useCdn,
 } from 'lib/sanity.api'
 import {
+  type Appliance,
+  appliancesQuery,
   indexQuery,
   type Post,
   postAndMoreStoriesQuery,
@@ -70,4 +72,10 @@ export async function getPostAndMoreStories(
   slug: string,
 ): Promise<{ post: Post; morePosts: Post[] }> {
   return await client.fetch(postAndMoreStoriesQuery, { slug })
+}
+
+export async function getAllAppliances(
+  client: SanityClient,
+): Promise<Appliance[]> {
+  return (await client.fetch(appliancesQuery)) || []
 }

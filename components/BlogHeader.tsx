@@ -34,6 +34,9 @@ export default function BlogHeader({
             <Link href="/" className="hover:underline">
               {title}
             </Link>
+            <Link href="/appliances" className="text-lg ml-4 hover:underline">
+              Electrodomésticos
+            </Link>
           </h2>
         </header>
       )

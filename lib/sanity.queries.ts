@@ -40,6 +40,19 @@ export const postBySlugQuery = groq`
 }
 `
 
+const applianceFields = groq`
+  _id,
+  title,
+  excerpt,
+  coverImage,
+  "slug": slug.current,
+`
+
+export const appliancesQuery = groq`
+*[_type == "appliance"] | order(_createdAt desc) {
+  ${applianceFields}
+}`
+
 export interface Author {
   name?: string
   picture?: any
@@ -55,6 +68,14 @@ export interface Post {
   author?: Author
   slug?: string
   content?: any
+}
+
+export interface Appliance {
+  _id: string
+  title?: string
+  coverImage?: any
+  excerpt?: string
+  slug?: string
 }
 
 export interface Settings {
